@@ -35,6 +35,7 @@ export const updateProfile = async (data, id) => {
 
     const updatedData = {
       username: data.get("name"),
+      title:data.get("title"),
       email: data.get("email"),
       location: data.get("location"),
       github: data.get("github"),

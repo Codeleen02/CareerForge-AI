@@ -119,16 +119,6 @@ export const updateApplicationStatus = async (
       };
     }
 
-    // // Make sure this recruiter owns the job
-    // if (
-    //   application.job.recruiter.toString() !== userId
-    // ) {
-    //   return {
-    //     success: false,
-    //     error: "You are not authorized to update this application",
-    //   };
-    // }
-
     application.status = status;
 
     await application.save();

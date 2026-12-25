@@ -22,7 +22,11 @@ const UserSchema = new Schema(
       sparse: true,
       trim: true,
     },
-
+    title:{
+      type:String,
+      required:true,
+      trim:true,
+    },
     image: {
       type: String,
     },

@@ -30,6 +30,7 @@ const ProfilePage = () => {
   } = useForm({
     defaultValues: {
       name: "",
+      title:"",
       email: "",
       location: "",
       github: "",
@@ -57,6 +58,7 @@ const ProfilePage = () => {
 
       reset({
         name: u.name || "",
+        title:u.title || "",
         email: u.email || "",
         location: u.location || "",
         github: u.github || "",
@@ -188,6 +190,18 @@ const ProfilePage = () => {
                   })}
                 />
 
+                  {/* Title */}
+
+                <Input
+                  label="title"
+                  placeholder="Full Stack Engineer"
+                  icon={<Mail size={18} />}
+                  error={errors.title?.message}
+                  {...register("title", {
+                    required: "Title is required",
+                  })}
+                />
+
                 {/* Email */}
 
                 <Input
@@ -199,7 +213,7 @@ const ProfilePage = () => {
                     required: "Email is required",
                   })}
                 />
-
+                 
                 {/* Location */}
 
                 <Input

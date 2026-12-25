@@ -2,41 +2,34 @@
 "use client";
 
 import React from "react";
-
-const matchedJobs = [
-  {
-    id: 1,
-    title: "Frontend Developer",
-    company: "Tech Solutions Pvt. Ltd.",
-    location: "Mumbai",
-    jobType: "Full Time",
-    salary: "₹4-6 LPA",
-    skills: ["React", "JavaScript", "HTML", "CSS"],
-    match: 92,
-  },
-  {
-    id: 2,
-    title: "React Developer Intern",
-    company: "Digital Innovations",
-    location: "Remote",
-    jobType: "Internship",
-    salary: "₹10,000/month",
-    skills: ["React", "JavaScript", "Tailwind CSS"],
-    match: 85,
-  },
-  {
-    id: 3,
-    title: "Full Stack Developer",
-    company: "WebTech Solutions",
-    location: "Pune",
-    jobType: "Full Time",
-    salary: "₹5-8 LPA",
-    skills: ["React", "Node.js", "MongoDB", "Express"],
-    match: 78,
-  },
-];
+import { useState,useEffect } from "react";
+import { useSession } from "next-auth/react";
+import { FetchMatchedJob } from "@/actions/jobmatchaction";
 
 const JobMatch = () => {
+    const {data:session} = useSession()
+    const [matchedJobs,setmatchedJobs] = useState([])
+
+    useEffect(() =>{
+      const getmatchedjobs = async () =>{
+        try{
+           if (!session?.user?.id) return;
+           const matchdata = await FetchMatchedJob(session.user.id)
+           console.log("Returned matchdata",matchdata)
+           if (matchdata.success) {
+        setmatchedJobs(matchdata.matchedJobs || []);
+      } else {
+        console.error(matchdata.error);
+        setmatchedJobs([]);
+      }
+        }catch(error){
+           console.error("Failed to fetch matchJobs data")
+           setmatchedJobs([])
+        }
+      }
+      getmatchedjobs()
+    },[session?.user?.id])
+
   return (
     <div className="min-h-screen bg-gray-50 p-5 md:p-8">
       <div className="max-w-6xl mx-auto">
@@ -65,7 +58,7 @@ const JobMatch = () => {
         <div className="space-y-5">
           {matchedJobs.map((job) => (
             <div
-              key={job.id}
+              key={job._id}
               className="bg-white border border-gray-200 rounded-xl p-5 md:p-6 shadow-sm hover:shadow-md transition"
             >
               <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
@@ -83,14 +76,18 @@ const JobMatch = () => {
                   <div className="flex flex-wrap gap-4 mt-4 text-sm text-gray-500">
                     <span>{job.location}</span>
                     <span>{job.jobType}</span>
-                    <span>{job.salary}</span>
+                    <span>
+  {job.salary
+    ? `₹${job.salary.min} - ₹${job.salary.max}`
+    : "Salary not disclosed"}
+</span>
                   </div>
                 </div>
 
                 {/* Match Percentage */}
                 <div className="md:text-right">
                   <p className="text-2xl font-bold text-green-600">
-                    {job.match}%
+                    {job.matchPercentage}%
                   </p>
                   <p className="text-sm text-gray-500">
                     Profile Match
@@ -105,14 +102,14 @@ const JobMatch = () => {
                 </p>
 
                 <div className="flex flex-wrap gap-2">
-                  {job.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="bg-green-50 text-green-700 text-sm px-3 py-1.5 rounded-md"
-                    >
-                      {skill}
-                    </span>
-                  ))}
+                  {Array.isArray(job.skills) && job.skills.map((skill, index) => (
+  <span
+    key={index}
+    className="bg-green-50 text-green-700 text-sm px-3 py-1.5 rounded-md"
+  >
+    {skill}
+  </span>
+))}
                 </div>
               </div>
 

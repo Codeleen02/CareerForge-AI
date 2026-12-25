@@ -171,15 +171,9 @@ const Student = () => {
               />
 
               <SidebarItem
-                icon={<Sparkles size={19} />}
-                text="Cover Letter"
-                href="/student/ai/cover-letter"
-              />
-
-              <SidebarItem
                 icon={<TrendingUp size={19} />}
                 text="Job Match"
-                href="/student/ai/job-match"
+                href="/student/ai/jobmatch"
               />
 
             </div>
